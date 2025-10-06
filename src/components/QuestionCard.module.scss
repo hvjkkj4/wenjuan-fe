@@ -1,0 +1,31 @@
+.container {
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 5px;
+  background-color: #fff;
+  &:hover {
+    box-shadow: 0 5px 10px #fefefe;
+  }
+}
+
+.title {
+  display: flex;
+  .left {
+    flex: 1;
+  }
+  .right {
+    flex: 1;
+    text-align: right;
+  }
+}
+
+.button {
+  display: flex;
+  .left {
+    flex: 1;
+  }
+  .right {
+    flex: 1;
+    text-align: right;
+  }
+}

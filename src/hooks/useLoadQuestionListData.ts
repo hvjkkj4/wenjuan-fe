@@ -1,0 +1,48 @@
+/**
+ * @description 自定义hook：搜索keyword+返回data
+ */
+import { useSearchParams } from "react-router-dom";
+import { useRequest } from "ahooks";
+import { getQuestionListService } from "../services/question";
+import {
+  LIST_SEARCH_PARAM_KEY,
+  LIST_PAGE_PARAM_KEY,
+  LIST_PAGE_SIZE_PARAM_KEY,
+  LIST_PAGE_SIZE,
+} from "../constant";
+
+type OptionType = {
+  isStar: boolean;
+  isDeleted: boolean;
+};
+
+// Partial<OptionType> 表示是 OptionType 类型的一部分
+function useLoadQuestionListData(opt: Partial<OptionType>) {
+  const { isStar, isDeleted } = opt;
+  const [searchParams] = useSearchParams();
+
+  const { data, loading, error, refresh } = useRequest(
+    async () => {
+      // parseInt 将字符串转换成数字
+      const keyword = searchParams.get(LIST_SEARCH_PARAM_KEY) || "";
+      const page = parseInt(searchParams.get(LIST_PAGE_PARAM_KEY) || "") || 1;
+      const pageSize =
+        parseInt(searchParams.get(LIST_PAGE_SIZE_PARAM_KEY) || "") ||
+        LIST_PAGE_SIZE;
+
+      return await getQuestionListService({
+        keyword,
+        isStar,
+        isDeleted,
+        page,
+        pageSize,
+      });
+    },
+    {
+      refreshDeps: [searchParams], // 刷新的依赖项
+    }
+  );
+  return { data, loading, error, refresh };
+}
+
+export default useLoadQuestionListData;
