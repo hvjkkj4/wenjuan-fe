@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.json", // 测试不会报错不存在属性toBeInTheDocument...
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "ES2022",

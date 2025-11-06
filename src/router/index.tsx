@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import ManageLayout from "../layouts/ManageLayout";
@@ -8,9 +9,17 @@ import Register from "../pages/Register";
 import List from "../pages/manage/List";
 import Star from "../pages/manage/Star";
 import Trash from "../pages/manage/Trash";
-import Edit from "../pages/question/edit";
-import Stat from "../pages/question/stat";
 import NotFound from "../pages/NotFound";
+// import Edit from "../pages/question/edit";
+// import Stat from "../pages/question/stat";
+
+// 路由懒加载，拆分 bundle ,优化首页体积
+const Edit = lazy(
+  () => import(/*webpackChunkName:"editPpage"*/ "../pages/question/edit")
+);
+const Stat = lazy(
+  () => import(/*webpackChunkName:"statPpage"*/ "../pages/question/stat")
+);
 
 const router = createBrowserRouter([
   {
@@ -76,3 +85,16 @@ export const HOME_PATHNAME = "/";
 export const LOGIN_PATHNAME = "/login";
 export const REGISTER_PATHNAME = "/register";
 export const MANAGE_INDEX_PATHNAME = "/manage/list";
+
+// 是否是登录注册页
+export function isLoginRegister(pathname: string) {
+  if ([LOGIN_PATHNAME, REGISTER_PATHNAME].includes(pathname)) return true;
+  return false;
+}
+
+// 不需要用户信息的页面
+export function isNoNeedUserInfo(pathname: string) {
+  if ([HOME_PATHNAME, LOGIN_PATHNAME, REGISTER_PATHNAME].includes(pathname))
+    return true;
+  return false;
+}

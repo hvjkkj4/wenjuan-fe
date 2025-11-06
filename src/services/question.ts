@@ -35,7 +35,7 @@ export async function getQuestionListService(
 // 更新单个问卷
 export async function updateQuestionService(
   id: string,
-  opt: { [key: string]: any }
+  opt: { [key: string]: unknown }
 ): Promise<ResDataType> {
   const url = `/api/question/${id}`;
   const res = (await axios.patch(url, opt)) as ResDataType;
