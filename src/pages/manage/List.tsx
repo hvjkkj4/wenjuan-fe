@@ -59,7 +59,7 @@ const List: FC = () => {
         // list 是原有的，l 是新加载的
         setList(list.concat(l));
       },
-    }
+    },
   );
 
   // 尝试去触发加载 - 防抖
@@ -79,7 +79,7 @@ const List: FC = () => {
     },
     {
       wait: 1000,
-    }
+    },
   );
 
   // 1. 页面加载，或 url 参数变化时，触发加载
